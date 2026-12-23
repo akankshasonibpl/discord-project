@@ -1,0 +1,40 @@
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+const userSchema = new mongoose.Schema({
+    name:{
+        type: String,
+        required:true,
+        minLength:3,
+        maxLength:20,
+    },
+    email:{
+        type:String,
+        unique:true,
+        required:true,
+        lowercase:true
+    },
+
+    password:{
+        type:String,
+        select :false,
+        minlength:8
+
+    },
+    googleId:{
+        type:String,
+        unique:true,
+        sparse:true,
+    },
+    avatar:{
+        type:String,
+        default : ""
+    }
+},{timestamps:true})
+
+userSchema.pre("save",function(){
+    if(!this.isModified("password")) return
+    this.password = bcrypt.hashSync(this.password,10)
+})
+
+const userModel = mongoose.model("users",userSchema)
+export default userModel
