@@ -1,4 +1,4 @@
-# Discord Clone – Full Stack Application
+# Discord project – Full Stack Application
 
 A Full Stack Discord-inspired application designed to provide real-time communication, user authentication, and community-based interaction.
 
